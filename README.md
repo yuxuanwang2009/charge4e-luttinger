@@ -15,6 +15,7 @@ difference d mu/d n from solves at n +/- 0.002.
 | `compressibility_n0527.json` | d mu/d n against Delta_4e (units of J), plus a check at beta J = 2400 |
 | `plot_compressibility.py` | draws `compressibility.pdf` / `.png` from the JSON |
 | `companion_note.pdf` | companion note on the Luttinger correction in the non-Fermi-liquid window (Ref. [50] of the paper) |
+| `eq39_first_correction_note.pdf` | note on the first correction to Eq. (39) and the lattice Fermi volume at long windows |
 | `fast_solver/` | faster C++ (DLR) solver for the same lattice model, with build script and README |
 
 Requirements: Python 3, numpy, scipy, matplotlib.
