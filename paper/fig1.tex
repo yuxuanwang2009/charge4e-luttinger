@@ -1,0 +1,69 @@
+\documentclass[10pt]{standalone}
+\usepackage{amsmath}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage[compat=1.1.0]{tikz-feynman}
+\usetikzlibrary{decorations.markings}
+% fermion line, 0.8 pt, arrow at midpoint
+\tikzset{
+  fla/.style={line width=0.8pt, postaction={decorate}, decoration={markings,
+    mark=at position 0.80 with {\arrow[line width=0.8pt]{Stealth[length=3.2pt,width=3.2pt]}}}},
+  fl/.style={line width=0.8pt, postaction={decorate}, decoration={markings,
+    mark=at position 0.55 with {\arrow[line width=0.8pt]{Stealth[length=3.2pt,width=3.2pt]}}}},
+  pairbar/.style={line width=0.4pt, double, double distance=1.6pt},
+  blob/.style={fill=black!12, draw=none, rounded corners=1.5pt},
+  lab/.style={font=\fontsize{10}{12}\selectfont, inner sep=1pt},
+  note/.style={font=\fontsize{8}{9.6}\selectfont, inner sep=1pt, align=center},
+  pl/.style={font=\fontsize{9}{11}\selectfont, anchor=north west, inner sep=0pt},
+}
+% quartet vertex with two pair bars at x=#1; legs at y = +-0.62, +-0.18
+\newcommand{\qvert}[1]{%
+  \fill[blob] (#1-0.13,-0.74) rectangle (#1+0.13,0.74);
+  \draw[pairbar] (#1,0.18) -- (#1,0.62);
+  \draw[pairbar] (#1,-0.18) -- (#1,-0.62);
+}
+\newcommand{\Lx}{1.70}
+\begin{document}
+\begin{tikzpicture}
+\path (-0.35,0) -- (-0.35cm+3.4in,0); % fixes total width at 3.4 in
+% ---------- (a) direct ----------
+\begin{scope}[xshift=0cm]
+  \node[pl] at (-0.35,1.12) {(a)};
+  \qvert{0}\qvert{\Lx}
+  \draw[fl] (0,0.62) to[bend left=25] (\Lx,0.62);
+  \draw[fl] (0,0.18) to[bend left=0] (\Lx,0.18);
+  \draw[fl] (0,-0.18) to[bend right=0] (\Lx,-0.18);
+  \draw[fl] (0,-0.62) to[bend right=25] (\Lx,-0.62);
+  \node[lab, anchor=north] at (0,-0.80) {$g$};
+  \node[lab, anchor=north] at (\Lx,-0.80) {$g^{*}$};
+\end{scope}
+% ---------- (b) exchange ----------
+\begin{scope}[xshift=2.55cm]
+  \node[pl] at (-0.35,1.12) {(b)};
+  \qvert{0}\qvert{\Lx}
+  \draw[fl] (0,0.62) to[bend left=25] (\Lx,0.62);
+  \draw[fla] (0,0.18) to[out=0,in=180] (\Lx,-0.18);
+  \draw[fla] (0,-0.18) to[out=0,in=180] (\Lx,0.18);
+  \draw[fl] (0,-0.62) to[bend right=25] (\Lx,-0.62);
+  \node[lab, anchor=north] at (0,-0.80) {$g$};
+  \node[lab, anchor=north] at (\Lx,-0.80) {$g^{*}$};
+\end{scope}
+% ---------- (c) quartet melon ----------
+\begin{scope}[xshift=5.35cm]
+  \node[pl] at (-0.55,1.12) {(c)};
+  \coordinate (A) at (0,0); \coordinate (B) at (2.2,0);
+  \draw[fl] (A) to[bend left=60] (B);
+  \draw[fl] (A) to[bend left=20] (B);
+  \draw[fl] (A) to[bend right=20] (B);
+  \draw[fl] (A) to[bend right=60] (B);
+  \draw[line width=0.6pt, dash dot] (A) -- (B);
+  \fill (A) circle (1.6pt); \fill (B) circle (1.6pt);
+  \node[lab, anchor=north east] at (-0.04,-0.06) {$0$};
+  \node[lab, anchor=north west] at ($(B)+(0.04,-0.06)$) {$\tau$};
+  \node[lab, anchor=south east] at (-0.03,0.06) {$\Delta_{4e}$};
+  \node[lab, anchor=south west] at ($(B)+(0.03,0.06)$) {$\Delta_{4e}^{*}$};
+  \node[note, anchor=north] at ($(A)!0.5!(B)+(0,-0.70)$) {$\tau>0$: four particles\\[-1pt]$\tau<0$: four holes};
+\end{scope}
+\end{tikzpicture}
+\end{document}
